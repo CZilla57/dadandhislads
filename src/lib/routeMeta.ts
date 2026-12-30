@@ -80,6 +80,18 @@ export const routeMeta = {
       'Need help with Slipstream GP? Find answers about controls, assists, challenges and Game Center, or get in touch directly.',
     path: '/slipstreamgp/support',
   },
+  coParentTabPrivacy: {
+    title: 'Privacy Policy — CoParent Tab',
+    description:
+      "CoParent Tab's privacy policy: no account, no ads, no tracking, and your records stay on your iPhone unless you send them.",
+    path: '/coparenttab/privacy',
+  },
+  coParentTabSupport: {
+    title: 'Support — CoParent Tab',
+    description:
+      'Need help with CoParent Tab? Find answers about splits, requests, backups and the subscription, or get in touch directly.',
+    path: '/coparenttab/support',
+  },
   notFound: {
     title: 'Page not found — Dad & His Lads',
     description: 'That page wandered off. Head back home to explore the apps.',
@@ -98,6 +110,8 @@ export const prerenderRoutes: RouteMeta[] = [
   routeMeta.wifeLoveNotesSupport,
   routeMeta.slipstreamPrivacy,
   routeMeta.slipstreamSupport,
+  routeMeta.coParentTabPrivacy,
+  routeMeta.coParentTabSupport,
 ]
 
 /**
