@@ -15,6 +15,8 @@ import { WifeLoveNotesPrivacy } from './pages/WifeLoveNotesPrivacy'
 import { WifeLoveNotesSupport } from './pages/WifeLoveNotesSupport'
 import { SlipstreamPrivacy } from './pages/SlipstreamPrivacy'
 import { SlipstreamSupport } from './pages/SlipstreamSupport'
+import { CoParentTabPrivacy } from './pages/CoParentTabPrivacy'
+import { CoParentTabSupport } from './pages/CoParentTabSupport'
 import { NotFound } from './pages/NotFound'
 
 function Root() {
@@ -38,6 +40,8 @@ const router = createBrowserRouter([
       { path: '/wifelovenotes/support', element: <WifeLoveNotesSupport /> },
       { path: '/slipstreamgp/privacy', element: <SlipstreamPrivacy /> },
       { path: '/slipstreamgp/support', element: <SlipstreamSupport /> },
+      { path: '/coparenttab/privacy', element: <CoParentTabPrivacy /> },
+      { path: '/coparenttab/support', element: <CoParentTabSupport /> },
       { path: '*', element: <NotFound /> },
     ],
   },
