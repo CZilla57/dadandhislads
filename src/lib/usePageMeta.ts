@@ -3,6 +3,7 @@ import {
   DEFAULT_OG_IMAGE,
   OG_IMAGE_ALT,
   OG_LOCALE,
+  OG_LOCALE_ES,
   SITE_NAME,
   SITE_URL,
   type RouteMeta,
@@ -59,12 +60,13 @@ function setJsonLd(jsonLd?: object | object[]) {
   }
 }
 
-export function usePageMeta({ title, description, path, noindex, image, jsonLd }: PageMeta) {
+export function usePageMeta({ title, description, path, noindex, lang, image, jsonLd }: PageMeta) {
   useEffect(() => {
     const url = `${SITE_URL}${path}`
     const ogImage = image ?? DEFAULT_OG_IMAGE
 
     document.title = title
+    document.documentElement.lang = lang ?? 'en'
 
     setMeta('meta[name="description"]', 'name', 'description', description)
     setLink('canonical', url)
@@ -78,7 +80,7 @@ export function usePageMeta({ title, description, path, noindex, image, jsonLd }
     setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', SITE_NAME)
     setMeta('meta[property="og:image"]', 'property', 'og:image', ogImage)
     setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', OG_IMAGE_ALT)
-    setMeta('meta[property="og:locale"]', 'property', 'og:locale', OG_LOCALE)
+    setMeta('meta[property="og:locale"]', 'property', 'og:locale', lang === 'es' ? OG_LOCALE_ES : OG_LOCALE)
 
     // Twitter
     setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image')
@@ -88,5 +90,5 @@ export function usePageMeta({ title, description, path, noindex, image, jsonLd }
     setMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', OG_IMAGE_ALT)
 
     setJsonLd(jsonLd)
-  }, [title, description, path, noindex, image, jsonLd])
+  }, [title, description, path, noindex, lang, image, jsonLd])
 }

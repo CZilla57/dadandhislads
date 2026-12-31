@@ -7,6 +7,7 @@ import {
   prerenderRoutes,
   routeMeta,
   siteStructuredData,
+  OG_LOCALE_ES,
   SITE_NAME,
   SITE_URL,
   type RouteMeta,
@@ -67,6 +68,11 @@ function applyRouteMeta(baseHtml: string, route: RouteMeta): string {
   html = setMetaContent(html, 'property="og:url"', url)
   html = setMetaContent(html, 'name="twitter:title"', route.title)
   html = setMetaContent(html, 'name="twitter:description"', route.description)
+
+  if (route.lang === 'es') {
+    html = html.replace('<html lang="en"', '<html lang="es"')
+    html = setMetaContent(html, 'property="og:locale"', OG_LOCALE_ES)
+  }
 
   if (route.image) {
     html = setMetaContent(html, 'property="og:image"', route.image)

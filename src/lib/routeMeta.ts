@@ -13,6 +13,7 @@ export const SITE_URL = 'https://dadandhislads.com'
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og.png`
 export const OG_IMAGE_ALT = 'Dad & His Lads — a tiny app studio with a big family'
 export const OG_LOCALE = 'en_US'
+export const OG_LOCALE_ES = 'es_US'
 
 export interface RouteMeta {
   /** Full <title>. */
@@ -22,6 +23,8 @@ export interface RouteMeta {
   path: string
   /** Discourage indexing (used for the 404 route). */
   noindex?: boolean
+  /** Page language, when it isn't English. */
+  lang?: 'es'
   image?: string
 }
 
@@ -89,8 +92,22 @@ export const routeMeta = {
   coParentTabSupport: {
     title: 'Support — CoParent Tab',
     description:
-      'Need help with CoParent Tab? Find answers about splits, requests, backups and the subscription, or get in touch directly.',
+      'Need help with CoParent Tab? Find answers about splits, currencies, requests, backups and the subscription, or get in touch directly.',
     path: '/coparenttab/support',
+  },
+  coParentTabPrivacyEs: {
+    title: 'Política de privacidad — CoParent Tab',
+    description:
+      'CoParent Tab guarda tus registros en tu iPhone. No hay cuentas, anuncios ni seguimiento, y nunca recibimos los datos que ingresas.',
+    path: '/coparenttab/es/privacy',
+    lang: 'es',
+  },
+  coParentTabSupportEs: {
+    title: 'Ayuda — CoParent Tab',
+    description:
+      'CoParent Tab te ayuda a llevar la cuenta de lo que tú y la otra persona gastan en sus hijos.',
+    path: '/coparenttab/es/support',
+    lang: 'es',
   },
   notFound: {
     title: 'Page not found — Dad & His Lads',
@@ -112,6 +129,8 @@ export const prerenderRoutes: RouteMeta[] = [
   routeMeta.slipstreamSupport,
   routeMeta.coParentTabPrivacy,
   routeMeta.coParentTabSupport,
+  routeMeta.coParentTabPrivacyEs,
+  routeMeta.coParentTabSupportEs,
 ]
 
 /**

@@ -17,6 +17,8 @@ import { SlipstreamPrivacy } from './pages/SlipstreamPrivacy'
 import { SlipstreamSupport } from './pages/SlipstreamSupport'
 import { CoParentTabPrivacy } from './pages/CoParentTabPrivacy'
 import { CoParentTabSupport } from './pages/CoParentTabSupport'
+import { CoParentTabPrivacyEs } from './pages/CoParentTabPrivacyEs'
+import { CoParentTabSupportEs } from './pages/CoParentTabSupportEs'
 import { NotFound } from './pages/NotFound'
 
 function Root() {
@@ -42,6 +44,8 @@ const router = createBrowserRouter([
       { path: '/slipstreamgp/support', element: <SlipstreamSupport /> },
       { path: '/coparenttab/privacy', element: <CoParentTabPrivacy /> },
       { path: '/coparenttab/support', element: <CoParentTabSupport /> },
+      { path: '/coparenttab/es/privacy', element: <CoParentTabPrivacyEs /> },
+      { path: '/coparenttab/es/support', element: <CoParentTabSupportEs /> },
       { path: '*', element: <NotFound /> },
     ],
   },

@@ -26,6 +26,26 @@ const faqs: { question: string; answer: ReactNode }[] = [
     ),
   },
   {
+    question: "Can I use a currency other than US dollars?",
+    answer: (
+      <>
+      <p>
+        Yes. Choose it when you set up the app, or later in Settings, then Currency. The app doesn’t convert amounts, so changing it keeps every number the same and only changes the symbol. Once you’ve added an expense or payment, you can only change to a currency with the same number of decimals, so dollars to euros works but dollars to yen doesn’t.
+      </p>
+      </>
+    ),
+  },
+  {
+    question: "Can I use the app in Spanish?",
+    answer: (
+      <>
+      <p>
+        Yes. It follows your iPhone’s language. To choose one just for this app, open your iPhone’s Settings, then Apps, then CoParent Tab, then Language. If Language isn’t there, first add Spanish under General, then Language & Region. Requests and PDFs are made in the app’s language. What you’ve already saved, such as category names, doesn’t change.
+      </p>
+      </>
+    ),
+  },
+  {
     question: "What does it cost?",
     answer: (
       <>
@@ -120,6 +140,10 @@ export function CoParentTabSupport() {
       <span className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-2 px-4 py-1.5 text-sm text-mist">
         <span aria-hidden>🛟</span> Support
       </span>
+
+      <Link to="/coparenttab/es/support" lang="es" className="ml-4 text-sm text-volt hover:underline">
+        Español
+      </Link>
 
       <h1 className="mt-6 font-display text-4xl font-bold leading-tight text-cloud sm:text-5xl">
         Need a hand with

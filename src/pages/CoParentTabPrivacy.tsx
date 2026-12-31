@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { CONTACT_EMAIL } from '../lib/contact'
 import { usePageMeta } from '../lib/usePageMeta'
 import { routeMeta } from '../lib/routeMeta'
@@ -104,6 +105,10 @@ export function CoParentTabPrivacy() {
       <span className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-2 px-4 py-1.5 text-sm text-mist">
         <span aria-hidden>📄</span> Privacy Policy
       </span>
+
+      <Link to="/coparenttab/es/privacy" lang="es" className="ml-4 text-sm text-volt hover:underline">
+        Español
+      </Link>
 
       <h1 className="mt-6 font-display text-4xl font-bold leading-tight text-cloud sm:text-5xl">
         CoParent Tab
